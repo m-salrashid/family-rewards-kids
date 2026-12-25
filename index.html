@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#7B61FF">
+<meta name="apple-mobile-web-app-title" content="Rewards">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Rewards – Kids</title>
+<script src="config.js"></script>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F1FF; --card:#FFFFFF; --ink:#2A2540; --mute:#8C86A3; --line:#E9E3FA;
+    --main:#7B61FF; --main-soft:#ECE7FF; --gold:#FFC93C; --gold-soft:#FFF4D1;
+    --teal:#17A398; --teal-soft:#D9F3EF; --orange:#FF8A3D; --radius:22px; --fs:16px; --tick:34px;
+  }
+  body.young{ --fs:19px; --tick:44px; --radius:26px; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  button{color:var(--ink);-webkit-appearance:none;appearance:none;font:inherit}
+  body{margin:0;font-family:'Nunito',system-ui,sans-serif;font-size:var(--fs);background:var(--bg);color:var(--ink);padding-bottom:100px}
+  h1,h2,.big{font-family:'Fredoka','Nunito',sans-serif}
+  main{padding:16px;max-width:760px;margin:0 auto}
+  .hero{background:linear-gradient(135deg,var(--main),#A48BFF);color:#fff;border-radius:var(--radius);padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+  .hero h1{margin:0;font-size:1.6em;font-weight:700}
+  .hero .bal{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+  .hero .bal b{font-family:'Fredoka',sans-serif;font-size:3.2em;line-height:1;font-weight:700}
+  .hero .bal span{font-weight:800;opacity:.9}
+  .hero .emo{position:absolute;right:16px;top:10px;font-size:4em;opacity:.95}
+  .card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 3px 0 var(--line)}
+  h2{font-size:1.2em;margin:0 0 12px;font-weight:600}
+  .stats{display:flex;gap:10px}
+  .stat{flex:1;border-radius:16px;padding:12px;background:var(--gold-soft)}
+  .stat.t{background:var(--teal-soft)}
+  .stat small{display:block;font-weight:800;color:var(--mute);font-size:.75em}
+  .stat b{font-family:'Fredoka',sans-serif;font-size:1.9em;font-weight:700}
+  .bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--main);border-radius:9px;transition:width .6s}
+  .bar.g i{background:var(--gold)}
+  .bar.t i{background:var(--teal)}
+  .note{font-size:.8em;color:var(--mute);margin:8px 0 0;font-weight:700}
+  .task{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:18px;padding:12px;margin-bottom:9px;background:#fff}
+  .task .tick{width:var(--tick);height:var(--tick);border-radius:50%;border:3px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-weight:900}
+  .task.done{border-color:var(--teal);background:var(--teal-soft)}
+  .task.done .tick{background:var(--teal);border-color:var(--teal)}
+  .task span{flex:1;font-weight:800}
+  .pts{font-weight:900;color:var(--orange);white-space:nowrap}
+  .rw{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;margin-bottom:9px;border:2px solid var(--line)}
+  .rw .e{font-size:2em;width:48px;text-align:center}
+  .rw .g{flex:1;min-width:0}
+  .rw .g b{display:block}
+  .rw.can{border-color:var(--gold);background:var(--gold-soft)}
+  .rw.lock{opacity:.75}
+  .rw.lock .e{filter:grayscale(.6)}
+  .chip{font-size:.75em;font-weight:900;padding:5px 10px;border-radius:20px;background:var(--gold);color:var(--ink);white-space:nowrap}
+  .chip.l{background:var(--line);color:var(--mute)}
+  .hist{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);opacity:.55}
+  .hist:last-child{border-bottom:0}
+  .hist .g{flex:1}
+  .hist small{display:block;color:var(--mute);font-weight:700}
+  .feed{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-weight:800}
+  .feed:last-child{border-bottom:0}
+  .feed small{color:var(--mute);font-weight:700}
+  .jar{display:flex;align-items:center;gap:14px}
+  .jar .big{font-size:3.4em}
+  .jar b{font-family:'Fredoka',sans-serif;font-size:2.2em}
+  .empty{color:var(--mute);text-align:center;padding:14px;font-weight:700}
+  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}
+  nav button{flex:1;border:0;background:none;font-size:.75em;font-weight:900;color:var(--mute);padding:4px 0;cursor:pointer}
+  nav button i{display:block;font-style:normal;font-size:1.9em}
+  nav button.on{color:var(--main)}
+  #celebrate{position:fixed;inset:0;display:grid;place-items:center;background:rgba(42,37,64,.45);z-index:9;padding:20px}
+  #celebrate.hide{display:none}
+  #celebrate .box{background:#fff;border-radius:28px;padding:26px;text-align:center;max-width:340px;animation:pop .5s ease}
+  #celebrate .box .big{font-size:4em}
+  #celebrate .box h2{font-size:1.6em;margin:6px 0}
+  #celebrate button{border:0;background:var(--main);color:#fff;border-radius:16px;padding:12px 28px;font-weight:900;margin-top:12px;cursor:pointer}
+  @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+  .lockpage{text-align:center;padding:70px 20px}
+  .lockpage .big{font-size:4em}
+  #boot{text-align:center;padding:80px 20px;color:var(--mute);font-weight:800}
+  .refresh{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:14px;padding:6px 12px;font-weight:800;font-size:.75em;margin-top:12px;cursor:pointer}
+</style>
+</head>
+<body>
+<main id="view"><div id="boot">Loading… ⭐</div></main>
+<nav id="nav" style="display:none">
+  <button data-t="today" class="on"><i>✅</i>Today</button>
+  <button data-t="shop"><i>🎁</i>Rewards</button>
+  <button data-t="jar"><i>🫙</i>Team Jar</button>
+</nav>
+<div id="celebrate" class="hide"><div class="box"><div class="big">🎉</div><h2 id="celTitle"></h2>
+  <div id="celText" class="note" style="font-size:1em"></div><button onclick="$('#celebrate').className='hide'">Yay!</button></div></div>
+
+<script>
+let D = null, tab = 'today';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- secret code + server bridge (view only) ---------- */
+const CFG = window.FR_CONFIG || {};
+const INJ = '__KCODE__';                                   // filled in by the Apps Script backup page
+const ON_GITHUB = !(window.google && google.script && google.script.run);
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+const fromUrl = new URLSearchParams(location.search).get('k') || '';
+const KCODE = (/^[a-z0-9]+$/i.test(INJ) ? INJ : '') || fromUrl || store('frk.code');
+if (fromUrl) store('frk.code', fromUrl);
+
+function server(retry) {
+  if (!ON_GITHUB) return new Promise((res, rej) =>
+    google.script.run.withSuccessHandler(res).withFailureHandler(rej).api('getKid', [], KCODE));
+  if (!CFG.EXEC_URL || CFG.EXEC_URL.indexOf('/exec') < 0) return Promise.reject(new Error('config.js needs the /exec link.'));
+  return fetch(CFG.EXEC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ fn: 'getKid', args: [], k: KCODE }) })
+    .then(r => r.json())
+    .then(j => { if (!j.ok) throw new Error(j.error); return j.data; })
+    .catch(e => { if (retry && e.message !== 'LOCKED') return server(false); throw e; });
+}
+
+async function load() {
+  try {
+    const first = !D;
+    D = await server(true);
+    store('frk.saved', JSON.stringify(D));
+    if (first) setup();
+    render();
+    celebrate();
+  } catch (e) {
+    const msg = (e && e.message) || String(e);
+    if (msg.indexOf('LOCKED') >= 0) return locked();
+    if (!D) $('#view').innerHTML = `<div class="lockpage"><div class="big">📶</div><h2>Can't connect right now</h2><p class="note">Check the internet and try again.</p></div>`;
+  }
+}
+function setup() {
+  document.body.classList.toggle('young', D.age > 0 && D.age < 10);
+  document.title = D.name + "'s Rewards";
+  $('#nav').style.display = 'flex';
+}
+function locked() {
+  $('#nav').style.display = 'none';
+  $('#view').innerHTML = `<div class="lockpage"><div class="big">🔒</div><h2>This link isn't working</h2>
+    <p class="note">Ask your parents for your new link.</p></div>`;
+}
+
+/* ---------- celebrate new points / new rewards since last visit ---------- */
+function celebrate() {
+  const lastBal = store('frk.bal'), lastCount = store('frk.count');
+  const count = D.myRewards.length;
+  store('frk.bal', String(D.balance)); store('frk.count', String(count));
+  if (lastBal === '') return;
+  if (count > n(lastCount) && D.myRewards[0]) return show('Reward time!', `You got ${esc(D.myRewards[0].what)} 🎁`);
+  const diff = D.balance - n(lastBal);
+  if (diff > 0) show(`+${diff} points!`, 'Great job, ' + esc(D.name) + '! Keep it up 💪');
+}
+function show(title, text) { $('#celTitle').textContent = title; $('#celText').innerHTML = text; $('#celebrate').className = ''; }
+const n = x => Number(x) || 0;
+
+/* ---------- views ---------- */
+const PERIOD = { 'Daily': 'Today', 'Every 3 days': 'Last 3 days', 'Weekly': 'This week', 'Monthly': 'This month' };
+
+function hero() {
+  return `<div class="hero"><div class="emo">${esc(D.emoji)}</div>
+    <h1>Hi ${esc(D.name)}!</h1>
+    <div class="bal"><b>${D.balance}</b><span>⭐ points to spend</span></div>
+    <button class="refresh" onclick="load()">🔄 Refresh</button></div>`;
+}
+
+const VIEWS = {
+  today() {
+    const done = D.tasks.filter(t => t.done).length;
+    const target = D.target;
+    const label = PERIOD[D.stage] || 'Today';
+    return hero() + `
+      <div class="card"><div class="stats">
+        <div class="stat"><small>Points today</small><b>${D.dayPts}</b></div>
+        ${label !== 'Today' ? `<div class="stat t"><small>${label}</small><b>${D.periodPts}</b></div>` : ''}
+      </div>
+      ${target ? `<div class="bar g"><i style="width:${Math.min(100, D.dayPts / target * 100)}%"></i></div>
+        <p class="note">${D.dayPts >= target ? '🎉 You hit today\'s goal!' : (target - D.dayPts) + ' more points to today\'s goal'}</p>` : ''}
+      </div>
+      <div class="card"><h2>✅ My tasks today · ${done}/${D.tasks.length}</h2>
+        ${D.tasks.map(t => `<div class="task ${t.done ? 'done' : ''}"><div class="tick">${t.done ? '✓' : ''}</div>
+          <span>${esc(t.name)}</span><div class="pts">+${t.pts}</div></div>`).join('') || '<div class="empty">No tasks yet.</div>'}
+        <p class="note">Your parents tick your tasks when they're done.</p>
+      </div>`;
+  },
+
+  shop() {
+    const solo = D.rewards.filter(r => r.Type !== 'Team');
+    return hero() + `
+      <div class="card"><h2>🎁 Reward menu</h2>
+        ${solo.map(r => {
+          const can = D.balance >= r.Cost;
+          return `<div class="rw ${can ? 'can' : 'lock'}"><div class="e">${esc(r.Emoji)}</div>
+            <div class="g"><b>${esc(r.Reward)}</b>
+              ${can ? '' : `<div class="bar g"><i style="width:${Math.min(100, D.balance / r.Cost * 100)}%"></i></div>`}</div>
+            ${can ? `<span class="chip">${r.Cost} pts ✨</span>` : `<span class="chip l">🔒 ${r.Cost - D.balance} more</span>`}</div>`;
+        }).join('') || '<div class="empty">No rewards yet.</div>'}
+        <p class="note">Ask your parents when you want to use your points.</p>
+      </div>
+      <div class="card"><h2>🧾 My rewards</h2>
+        ${D.myRewards.map(r => `<div class="hist"><div class="g"><b>${esc(r.what)}</b><small>${nice(r.date)} · Redeemed ✓</small></div>
+          <div class="pts">−${r.pts}</div></div>`).join('') || '<div class="empty">No rewards yet. Keep saving! 💪</div>'}
+      </div>`;
+  },
+
+  jar() {
+    const team = D.rewards.filter(r => r.Type === 'Team');
+    return `
+      <div class="card"><div class="jar"><div class="big">🫙</div>
+        <div><small style="color:var(--mute);font-weight:800">Our Team Jar</small><br><b>${D.jarTotal} pts</b></div></div>
+        <p class="note">Share your points with your brother to unlock big rewards together!</p></div>
+      <div class="card"><h2>🏆 Team rewards</h2>
+        ${team.map(r => {
+          const ok = D.jarTotal >= r.Cost;
+          return `<div class="rw ${ok ? 'can' : ''}"><div class="e">${esc(r.Emoji)}</div>
+            <div class="g"><b>${esc(r.Reward)}</b><div class="bar t"><i style="width:${Math.min(100, D.jarTotal / r.Cost * 100)}%"></i></div></div>
+            ${ok ? '<span class="chip">Ready! 🎉</span>' : `<span class="chip l">${r.Cost - D.jarTotal} to go</span>`}</div>`;
+        }).join('') || '<div class="empty">No team rewards yet.</div>'}
+      </div>
+      <div class="card"><h2>💛 Jar news</h2>
+        ${D.jarFeed.map(f => f.type === 'gift'
+          ? `<div class="feed">💛 <div style="flex:1">${esc(f.who)} added ${f.pts} points<br><small>${nice(f.date)}</small></div></div>`
+          : `<div class="feed">🎉 <div style="flex:1">Team reward: ${esc(f.what)}<br><small>${nice(f.date)}</small></div></div>`).join('')
+          || '<div class="empty">The jar is waiting for its first points!</div>'}
+      </div>`;
+  }
+};
+
+function nice(d) { return new Date(d + 'T00:00:00').toLocaleDateString('en-SG', { day: 'numeric', month: 'short' }); }
+function render() {
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  $('#view').innerHTML = VIEWS[tab]();
+}
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; if (D) { render(); window.scrollTo(0, 0); } });
+
+// Show the last saved page at once, then fetch fresh points
+if (!KCODE) locked();
+else {
+  try { const s = JSON.parse(store('frk.saved') || 'null'); if (s) { D = s; setup(); render(); } } catch (e) {}
+  load();
+  setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+}
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
