@@ -3,7 +3,7 @@
   "short_name": "Rewards",
   "display": "standalone",
   "background_color": "#F5F1FF",
-  "theme_color": "#7B61FF",
+  "theme_color": "#5834BE",
   "icons": [
     {
       "src": "icons/icon-192.png",
