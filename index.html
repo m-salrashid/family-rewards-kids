@@ -171,17 +171,23 @@ function hero() {
 
 const VIEWS = {
   today() {
-    const done = D.tasks.filter(t => t.done).length;
+    const daily = D.tasks.filter(t => t.kind !== 'Repeat'), adhoc = D.tasks.filter(t => t.kind === 'Repeat');
+    const done = daily.filter(t => t.done).length;
     const target = D.target;
     return hero() + `
       ${target ? `<div class="card"><div class="bar g"><i style="width:${Math.min(100, D.dayPts / target * 100)}%"></i></div>
         <p class="note">${D.dayPts >= target ? '🎉 You hit today\'s goal!' : (target - D.dayPts) + ' more points to today\'s goal'}</p></div>` : ''}
-      <div class="card"><h2>✅ My tasks today · ${done}/${D.tasks.length}</h2>
+      <div class="card"><h2>✅ My checklist today · ${done}/${daily.length}</h2>
         ${D.dayPts ? `<p class="note" style="margin:-4px 0 10px">+${D.dayPts} points earned today 🌟</p>` : ''}
-        ${D.tasks.map(t => `<div class="task ${t.done ? 'done' : ''}"><div class="tick">${t.done ? '✓' : ''}</div>
+        ${daily.map(t => `<div class="task ${t.done ? 'done' : ''}"><div class="tick">${t.done ? '✓' : ''}</div>
           <span>${esc(t.name)}</span><div class="pts">+${t.pts}</div></div>`).join('') || '<div class="empty">No tasks yet.</div>'}
-        <p class="note">Your parents tick your tasks when they're done.</p>
-      </div>`;
+      </div>
+      ${adhoc.length ? `<div class="card"><h2>🔁 Extra tasks</h2>
+        <p class="note" style="margin:-4px 0 10px">Do these as many times as you like. Every time counts!</p>
+        ${adhoc.map(t => `<div class="task ${t.count ? 'done' : ''}"><div class="tick" style="font-size:.8em">${t.count ? '×' + t.count : ''}</div>
+          <span>${esc(t.name)}</span><div class="pts">${t.count ? '+' + t.count * t.pts : '+' + t.pts + ' each'}</div></div>`).join('')}
+      </div>` : ''}
+      <p class="note" style="text-align:center">Your parents tick your tasks when they're done.</p>`;
   },
 
   shop() {
